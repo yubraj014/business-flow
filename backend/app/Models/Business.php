@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use App\Enums\BusinessStatus;
+use Database\Factories\BusinessFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -22,7 +24,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Business extends Model
 {
-    use HasUuids, SoftDeletes;
+    /** @use HasFactory<BusinessFactory> */
+    use HasFactory, HasUuids, SoftDeletes;
 
     /** Central model: always lives in bf_central, never in a tenant database. */
     protected $connection = 'central';
