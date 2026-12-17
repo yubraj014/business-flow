@@ -7,10 +7,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use Notifiable;
+    use HasApiTokens, Notifiable;
 
     protected $connection = 'tenant';
 
@@ -31,19 +32,31 @@ class User extends Authenticatable
         ];
     }
 
-    /** The user's name lives on the staff record. @return BelongsTo<Staff, $this> */
+    /**
+     * The user's name lives on the staff record.
+     *
+     * @return BelongsTo<Staff, $this>
+     */
     public function staff(): BelongsTo
     {
         return $this->belongsTo(Staff::class);
     }
 
-    /** Exactly one role (ACC-05). @return BelongsTo<Role, $this> */
+    /**
+     * Exactly one role (ACC-05).
+     *
+     * @return BelongsTo<Role, $this>
+     */
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
     }
 
-    /** Per-user grants and revokes (ACC-14, ACC-17). @return BelongsToMany<Permission, $this> */
+    /**
+     * Per-user grants and revokes (ACC-14, ACC-17).
+     *
+     * @return BelongsToMany<Permission, $this>
+     */
     public function permissionOverrides(): BelongsToMany
     {
         return $this->belongsToMany(Permission::class)
@@ -86,6 +99,13 @@ class User extends Authenticatable
     public function hasPermission(string $key): bool
     {
         return in_array($key, $this->permissionKeys(), true);
+    }
+
+    public function canLogIn(): bool
+    {
+        $staff = $this->staff()->first(); // soft-deleted staff come back as null
+
+        return $this->is_active && $staff !== null && $staff->is_active;
     }
 
     public function grantPermission(string $key, ?User $by = null, ?string $reason = null): void
