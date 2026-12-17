@@ -2,6 +2,8 @@
 
 namespace App\Tenancy;
 
+use App\Access\CreateFirstAdmin;
+use App\Access\SeedDefaultAccess;
 use App\Enums\BusinessStatus;
 use App\Models\Business;
 use App\Models\CompanyProfile;
@@ -40,7 +42,8 @@ class ProvisionBusiness
             ]);
 
             CompanyProfile::query()->firstOrCreate([], ['legal_name' => $business->name]);
-
+            (new SeedDefaultAccess)->run();
+            (new CreateFirstAdmin)->run($business->owner_email);
             $business->status = BusinessStatus::Active;
             $business->provisioning_error = null;
             $business->save();
