@@ -58,6 +58,21 @@ services:
       - "8025:8025"
       - "1025:1025"
 
+  queue:
+    build:
+      context: ./docker/php
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    working_dir: /var/www/backend
+    command: php artisan tenants:work
+    volumes:
+      - ./backend:/var/www/backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   postgres-data:
   frontend-node-modules:

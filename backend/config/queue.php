@@ -31,6 +31,15 @@ return [
 
     'connections' => [
 
+        'tenant' => [
+            'driver' => 'database',
+            'connection' => 'tenant',
+            'table' => 'jobs',
+            'queue' => 'default',
+            'retry_after' => 90,
+            'after_commit' => false,
+        ],
+
         'sync' => [
             'driver' => 'sync',
         ],
@@ -122,7 +131,7 @@ return [
 
     'failed' => [
         'driver' => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
-        'database' => env('DB_CONNECTION', 'sqlite'),
+        'database' => 'tenant',
         'table' => 'failed_jobs',
     ],
 
