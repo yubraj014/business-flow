@@ -28,7 +28,11 @@ class Staff extends Model
         return $this->belongsTo(JobTitle::class);
     }
 
-    /** A staff member has at most one login (ACC-04). @return HasOne<User, $this> */
+    /**
+     * A staff member has at most one login (ACC-04).
+     *
+     * @return HasOne<User, $this>
+     */
     public function user(): HasOne
     {
         return $this->hasOne(User::class);
