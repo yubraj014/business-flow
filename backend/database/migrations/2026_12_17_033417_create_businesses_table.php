@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('name', 150);
             $table->string('acronym', 30)->unique();
             $table->string('domain', 255)->unique();
-            $table->string('database', 63)->unique(); // PostgreSQL names max 63 chars
+            $table->string('database', 63)->nullable()->unique(); // PostgreSQL names max 63 chars
             $table->string('status', 20)->default('provisioning');
             $table->string('owner_email', 255);
             $table->text('provisioning_error')->nullable();
@@ -28,6 +28,9 @@ return new class extends Migration
 
         DB::statement("ALTER TABLE businesses ADD CONSTRAINT businesses_acronym_check
             CHECK (acronym ~ '^[a-z0-9]+$')");
+
+        DB::statement("ALTER TABLE businesses ADD CONSTRAINT businesses_active_has_database_check
+            CHECK (status <> 'active' OR database IS NOT NULL)");
     }
 
     public function down(): void
