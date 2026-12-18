@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
@@ -137,5 +138,13 @@ class User extends Authenticatable
         ]);
 
         $this->permissionKeysCache = null;
+    }
+
+    /**
+     * @return HasOne<UserInvitation, $this>
+     */
+    public function invitation(): HasOne
+    {
+        return $this->hasOne(UserInvitation::class);
     }
 }
