@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Access\JobTitleController;
 use App\Http\Controllers\Access\StaffController;
+use App\Http\Controllers\Access\UserController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Tenancy\Tenancy;
 use Illuminate\Support\Facades\Route;
@@ -33,5 +34,13 @@ Route::middleware('tenant')->group(function () {
         Route::get('/staff/{staff}', [StaffController::class, 'show'])->can('staff.view');
         Route::put('/staff/{staff}', [StaffController::class, 'update'])->can('staff.manage');
         Route::delete('/staff/{staff}', [StaffController::class, 'destroy'])->can('staff.manage');
+
+        // Users (ACC-04..10, ACC-18)
+        Route::get('/users', [UserController::class, 'index'])->can('users.view');
+        Route::post('/users', [UserController::class, 'store'])->can('users.manage');
+        Route::put('/users/{user}/role', [UserController::class, 'updateRole'])->can('users.manage');
+        Route::post('/users/{user}/disable', [UserController::class, 'disable'])->can('users.manage');
+        Route::post('/users/{user}/enable', [UserController::class, 'enable'])->can('users.manage');
+        Route::post('/users/{user}/resend-invitation', [UserController::class, 'resendInvitation'])->can('users.manage');
     });
 });

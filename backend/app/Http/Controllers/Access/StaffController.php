@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Access;
 
+use App\Access\AccessRules;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\StaffResource;
 use App\Models\JobTitle;
@@ -57,9 +58,15 @@ class StaffController extends Controller
             throw ValidationException::withMessages(['staff' => 'You cannot delete your own staff record.']);
         }
 
-        DB::connection('tenant')->transaction(function () use ($staff) {
+        $user = $staff->user()->first();
+
+        if ($user !== null) {
+            AccessRules::assertKeepsAnAdmin($user, deactivating: true); // ACC-18
+        }
+
+        DB::connection('tenant')->transaction(function () use ($staff, $user) {
             // ACC-03: their login stops working straight away
-            $staff->user()->first()?->tokens()->delete();
+            $user?->tokens()->delete();
             // ACC-03: soft delete, so past sales still show their name
             $staff->delete();
         });
