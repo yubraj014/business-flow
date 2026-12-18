@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\UserInvitation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -75,5 +78,31 @@ class AuthController extends Controller
             // ACC-19: the frontend uses this to show or hide things; the backend still checks every request
             'permissions' => $user->permissionKeys(),
         ];
+    }
+
+    public function acceptInvitation(Request $request): Response
+    {
+        $data = $request->validate([
+            'token' => ['required', 'string'],
+            'password' => ['required', 'string', 'confirmed', Password::min(8)],
+        ]);
+
+        $invitation = UserInvitation::query()
+            ->where('token', hash('sha256', $data['token']))
+            ->where('expires_at', '>', now()) // ACC-06: expired links are refused
+            ->first();
+
+        $user = $invitation?->user()->first();
+
+        if ($invitation === null || $user === null || ! $user->canLogIn()) {
+            throw ValidationException::withMessages(['token' => 'This invitation link is invalid or has expired.']);
+        }
+
+        DB::connection('tenant')->transaction(function () use ($user, $invitation, $data) {
+            $user->forceFill(['password' => $data['password'], 'email_verified_at' => now()])->save();
+            $invitation->delete(); // a link works once
+        });
+
+        return response()->noContent();
     }
 }

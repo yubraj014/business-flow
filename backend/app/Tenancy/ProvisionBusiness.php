@@ -3,6 +3,7 @@
 namespace App\Tenancy;
 
 use App\Access\CreateFirstAdmin;
+use App\Access\InviteUser;
 use App\Access\SeedDefaultAccess;
 use App\Enums\BusinessStatus;
 use App\Models\Business;
@@ -43,7 +44,11 @@ class ProvisionBusiness
 
             CompanyProfile::query()->firstOrCreate([], ['legal_name' => $business->name]);
             (new SeedDefaultAccess)->run();
-            (new CreateFirstAdmin)->run($business->owner_email);
+            $owner = (new CreateFirstAdmin)->run($business->owner_email);
+
+            if ($owner->password === null) { // a retry must not re-invite an owner who already set a password
+                (new InviteUser)->run($owner, $business);
+            }
             $business->status = BusinessStatus::Active;
             $business->provisioning_error = null;
             $business->save();
