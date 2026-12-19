@@ -50,4 +50,20 @@ final class AccessRules
             throw ValidationException::withMessages(['user' => 'The business must keep at least one active Admin.']);
         }
     }
+
+    /**
+     * You can only add, remove, grant or revoke permissions you hold yourself.
+     *
+     * @param  iterable<string>  $keys
+     */
+    public static function assertHoldsAll(User $actor, iterable $keys, string $field): void
+    {
+        $missing = collect($keys)->diff($actor->permissionKeys());
+
+        if ($missing->isNotEmpty()) {
+            throw ValidationException::withMessages([
+                $field => 'You can only change permissions you have yourself. Missing: '.$missing->implode(', '),
+            ]);
+        }
+    }
 }

@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\Access\JobTitleController;
+use App\Http\Controllers\Access\RoleController;
 use App\Http\Controllers\Access\StaffController;
 use App\Http\Controllers\Access\UserController;
+use App\Http\Controllers\Access\UserPermissionController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Tenancy\Tenancy;
 use Illuminate\Support\Facades\Route;
@@ -42,5 +44,18 @@ Route::middleware('tenant')->group(function () {
         Route::post('/users/{user}/disable', [UserController::class, 'disable'])->can('users.manage');
         Route::post('/users/{user}/enable', [UserController::class, 'enable'])->can('users.manage');
         Route::post('/users/{user}/resend-invitation', [UserController::class, 'resendInvitation'])->can('users.manage');
+
+        // Roles and permissions (ACC-11..18)
+        Route::get('/permissions', [RoleController::class, 'permissions'])->can('roles.view');
+        Route::get('/roles', [RoleController::class, 'index'])->can('roles.view');
+        Route::post('/roles', [RoleController::class, 'store'])->can('roles.manage');
+        Route::put('/roles/{role}', [RoleController::class, 'update'])->can('roles.manage');
+        Route::delete('/roles/{role}', [RoleController::class, 'destroy'])->can('roles.manage');
+
+        Route::get('/users/{user}/permissions', [UserPermissionController::class, 'index'])->can('roles.view');
+        Route::put('/users/{user}/permissions/{permission:key}', [UserPermissionController::class, 'update'])
+            ->can('roles.manage')->withoutScopedBindings();
+        Route::delete('/users/{user}/permissions/{permission:key}', [UserPermissionController::class, 'destroy'])
+            ->can('roles.manage')->withoutScopedBindings();
     });
 });
