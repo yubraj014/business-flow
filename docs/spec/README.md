@@ -66,4 +66,5 @@ Keep rules **short and checkable**. A rule the reviewer can't check from a singl
 | `PRC` | Pricing: regular, promotional, discount, scheduled | [04-pricing.md](04-pricing.md) | `app/Modules/Pricing/` |
 | `CUS` | Customers | [05-customers.md](05-customers.md) | `app/Modules/Customers/` |
 | `SAL` | Sales | [06-sales.md](06-sales.md) | `app/Modules/Sales/` |
+| `STK` | Stock | [07-stock.md](07-stock.md) | `app/Modules/Stock/` |
 Code paths are provisional until the folder structure is decided (open question in the architecture doc).
