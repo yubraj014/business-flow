@@ -62,5 +62,7 @@ Keep rules **short and checkable**. A rule the reviewer can't check from a singl
 | `PAY` | Payments | 09-payments.md | `app/Modules/Payments/` |
 | `RET` | Returns, credit notes, refunds | 10-returns.md | `app/Modules/Returns/` |
 | `DEL` | Deliveries | 11-deliveries.md | `app/Modules/Deliveries/` |
+| `CAT` | Catalogue: categories, products, variants, images, tags | [03-catalogue.md](03-catalogue.md) | `app/Modules/Products/` |
+| `PRC` | Pricing: regular, promotional, discount, scheduled | [04-pricing.md](04-pricing.md) | `app/Modules/Pricing/` |
 
 Code paths are provisional until the folder structure is decided (open question in the architecture doc).
