@@ -68,4 +68,5 @@ Keep rules **short and checkable**. A rule the reviewer can't check from a singl
 | `SAL` | Sales | [06-sales.md](06-sales.md) | `app/Modules/Sales/` |
 | `STK` | Stock | [07-stock.md](07-stock.md) | `app/Modules/Stock/` |
 | `INV` | Invoices | [08-invoices.md](08-invoices.md) | `app/Modules/Invoices/` |
+| `PAY` | Payments | [09-payments.md](09-payments.md) | `app/Modules/Payments/` |
 Code paths are provisional until the folder structure is decided (open question in the architecture doc).
