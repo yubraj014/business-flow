@@ -60,6 +60,11 @@ Stock is counted **per variant** and stored twice: `product_variants.stock_quant
 - Given a returned item marked resellable, when the return is completed, then a `return` movement adds it back.
 - Given a returned item that is damaged, then no movement is written (it is written off on the return).
 
+**STK-14 — Goods that come back after an invoice is voided are restocked by hand.**
+*Why:* decided: voiding never changes stock (INV-12), because the goods may never have left or may not be resellable.
+- Given a voided invoice whose goods come back, when a user with `stock.manage` restocks them, then an `adjustment` movement is written with a note naming the invoice, e.g. "Returned after void INV-2026-000042".
+- Given no adjustment is made, then stock stays as it was after the sale.
+
 ---
 
 ## C. Seeing stock
@@ -104,11 +109,13 @@ Stock is counted **per variant** and stored twice: `product_variants.stock_quant
 | STK-11 | Stock history per variant | Planned |
 | STK-12 | `stock:verify` finds mismatches | Planned |
 | STK-13 | Permissions for view and manage | Planned |
+| STK-14 | Manual restock after a void | Planned |
 
 ## Schema and permission changes this spec implies
 
 - New permission `stock.manage` (Admin and Manager by default).
 - `stock_movements.type`: `sale_cancelled` isn't needed (only drafts are cancelled, and drafts never touch stock, SAL-11). Keep it only if voiding an invoice should return stock (open question).
+- `stock_movements.type`: remove `sale_cancelled`. Only drafts are cancelled (SAL-11), and voids are restocked by hand as `adjustment` (STK-14).
 
 ## Open questions
 
