@@ -64,5 +64,5 @@ Keep rules **short and checkable**. A rule the reviewer can't check from a singl
 | `DEL` | Deliveries | 11-deliveries.md | `app/Modules/Deliveries/` |
 | `CAT` | Catalogue: categories, products, variants, images, tags | [03-catalogue.md](03-catalogue.md) | `app/Modules/Products/` |
 | `PRC` | Pricing: regular, promotional, discount, scheduled | [04-pricing.md](04-pricing.md) | `app/Modules/Pricing/` |
-
+| `CUS` | Customers | [05-customers.md](05-customers.md) | `app/Modules/Customers/` |
 Code paths are provisional until the folder structure is decided (open question in the architecture doc).
