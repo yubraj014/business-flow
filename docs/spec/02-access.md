@@ -128,14 +128,15 @@ All rules here apply **inside one business** (the tenancy rules in [01-tenancy.m
 | ACC-09 | Password reset within own business | Planned |
 | ACC-10 | Disabling ends access now | Done |
 | ACC-11 | Fixed permission list | Done |
-| ACC-12 | Seeded roles, Admin protected | In progress |
-| ACC-13 | Custom roles | Planned |
+| ACC-12 | Seeded roles, Admin protected | Done |
+| ACC-13 | Custom roles | Done |
 | ACC-14 | Effective permissions formula | Done |
 | ACC-15 | Revoke wins, one row per permission | Done |
 | ACC-16 | Check permissions, not roles | Done |
 | ACC-17 | Grants/revokes audited | Done |
 | ACC-18 | Delegable access, no self-escalation, last Admin kept | Done |
 | ACC-19 | Backend enforces, frontend displays | Done |
+
 
 ## Open questions
 - Can a driver see only their own deliveries, or all deliveries for the day? (affects `deliveries.view` vs `deliveries.view_own`)
