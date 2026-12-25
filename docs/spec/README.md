@@ -64,5 +64,11 @@ Keep rules **short and checkable**. A rule the reviewer can't check from a singl
 | `DEL` | Deliveries | 11-deliveries.md | `app/Modules/Deliveries/` |
 | `CAT` | Catalogue: categories, products, variants, images, tags | [03-catalogue.md](03-catalogue.md) | `app/Modules/Products/` |
 | `PRC` | Pricing: regular, promotional, discount, scheduled | [04-pricing.md](04-pricing.md) | `app/Modules/Pricing/` |
-
+| `CUS` | Customers | [05-customers.md](05-customers.md) | `app/Modules/Customers/` |
+| `SAL` | Sales | [06-sales.md](06-sales.md) | `app/Modules/Sales/` |
+| `STK` | Stock | [07-stock.md](07-stock.md) | `app/Modules/Stock/` |
+| `INV` | Invoices | [08-invoices.md](08-invoices.md) | `app/Modules/Invoices/` |
+| `PAY` | Payments | [09-payments.md](09-payments.md) | `app/Modules/Payments/` |
+| `RET` | Returns, credit notes, refunds | [10-returns.md](10-returns.md) | 
+| `DEL` | Deliveries | [11-deliveries.md](11-deliveries.md) | `app/Modules/Deliveries/` |
 Code paths are provisional until the folder structure is decided (open question in the architecture doc).
