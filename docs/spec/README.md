@@ -70,4 +70,5 @@ Keep rules **short and checkable**. A rule the reviewer can't check from a singl
 | `INV` | Invoices | [08-invoices.md](08-invoices.md) | `app/Modules/Invoices/` |
 | `PAY` | Payments | [09-payments.md](09-payments.md) | `app/Modules/Payments/` |
 | `RET` | Returns, credit notes, refunds | [10-returns.md](10-returns.md) | 
+| `DEL` | Deliveries | [11-deliveries.md](11-deliveries.md) | `app/Modules/Deliveries/` |
 Code paths are provisional until the folder structure is decided (open question in the architecture doc).
